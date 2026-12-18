@@ -10,11 +10,47 @@ Pola yang dipakai sama dengan template manual `aboe-hermes`:
 - pasang domain  → `v-change-web-domain-proxy-tpl <user> <domain> <template> no`
 - rebuild        → `v-rebuild-web-domain <user> <domain> yes`
 
-## Instalasi (di server HestiaCP, sebagai root)
+## Instalasi
+
+### 1. Ambil project (pilih salah satu)
+
+**a. Clone dari GitHub**
 
 ```bash
+git clone <url-repo> hestia-proxy
+cd hestia-proxy
+```
+
+**b. Tanpa git — unduh langsung** (jika repo public):
+
+```bash
+curl -fsSL -o hestia-proxy.py <raw-url>/hestia-proxy.py
+```
+
+**c. Dari server lain via SCP** (jika repo masih privat):
+
+```bash
+scp -r hestia-proxy/ user@server-hestia:/tmp/hestia-proxy
+```
+
+### 2. Install (di server HestiaCP, sebagai root)
+
+```bash
+cd hestia-proxy
+sudo ./install.sh          # otomatis copy ke /usr/local/bin + chmod 755 + cek compile
+```
+
+Atau manual:
+
+```bash
+sudo mkdir -p /root/hestia-proxy-backup
+sudo touch /var/log/hestia-proxy.log
+sudo chmod 640 /var/log/hestia-proxy.log
 sudo install -m 755 hestia-proxy.py /usr/local/bin/hestia-proxy
 ```
+
+Untuk update ke versi baru: cukup `git pull` lalu `sudo ./install.sh` lagi (versi lama
+di-backup otomatis ke `/usr/local/bin/hestia-proxy.bak.*`).
 
 ## Penggunaan
 
