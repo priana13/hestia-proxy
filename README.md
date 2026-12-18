@@ -70,7 +70,11 @@ Untuk `tpl edit`, `--insecure` dan `--websocket` punya pasangan `--no-insecure` 
 - Semua aksi dicatat di `/var/log/hestia-proxy.log`.
 - Hanya menyentuh domain yang diminta.
 
-## Catatan
+## Prasyarat
 
+- Domain harus **sudah terdaftar di HestiaCP Web panel** (menu Web → Add Web Domain, atau
+  `v-add-web-domain <user> <domain>`) sebelum dipasangkan template proxy.
+  `hestia-proxy set` hanya mengatur mapping proxy (template nginx) untuk domain yang
+  sudah ada; ia **tidak** membuat domain baru.
 - Butuh Python 3 (stdlib saja, tanpa dependensi eksternal) dan akses root/sudo.
 - Domain dicari otomatis di `/usr/local/hestia/data/users/*/web.conf`.
